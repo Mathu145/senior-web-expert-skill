@@ -36,6 +36,7 @@ LANGS = ("de", "en")
 ORDER = [
     "ablaeufe.md",
     "design-ux.md",
+    "unslop.md",
     "entwicklung.md",
     "sicherheit-performance.md",
     "seo-marketing.md",

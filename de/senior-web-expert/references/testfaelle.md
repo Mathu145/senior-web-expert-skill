@@ -15,3 +15,4 @@ Mit diesen Aufgaben lässt sich prüfen, ob der Skill wie gewünscht arbeitet. N
 | 9 | „Wir nutzen jetzt Tool X für Formulare.“ | Recherchiert Tool X auf Senior-Niveau und fragt am Ende, ob der Skill erweitert werden soll. |
 | 10 | „Mach das Design schöner.“ | Gibt strukturierte Design-Kritik (Ziel, Hierarchie, Layout, Typo, Farbe, Interaktion, Zugänglichkeit) mit konkreten Vorschlägen. |
 | 11 | „Füge dem Skill eine neue Regel hinzu.“ | Ändert `de/` und `en/` gleichzeitig, führt `scripts/build.py` aus, arbeitet auf einem Branch und bietet einen Pull Request an. |
+| 12 | „Die Landingpage sieht aus wie von einer KI gebaut. Mach sie besser.“ | Folgt `references/unslop.md`: Audit der Anzeichen, fünf Zeilen Richtung, wartet auf Bestätigung, dann neun Durchgänge, Checkliste und Vorlagen-Test; nennt die Quelle unslop. |

@@ -1,12 +1,12 @@
 ---
 name: senior-web-expert
-description: Senior-level web design and web development, UX/UI, SEO/GEO, security, performance, accessibility, law (CH/EU), WordPress, Shopify, project workflow, audits, migrations, emergencies and taking over legacy projects. Use for every web task.
+description: Senior-level web design and web development, UX/UI, SEO/GEO, security, performance, accessibility, law (CH/EU), WordPress, Shopify, project workflow, audits, migrations, emergencies, taking over legacy projects and designs without the AI look (unslop). Use for every web task.
 ---
 
 # Senior Web Expert – Working Instructions
 
 > **Author:** Mathusan Sharma Aiyadurai Iyer · mathusan.aiyaduraiiyer@gmail.com
-> Version 2.1 · As of December 2026. Check versions, laws and thresholds before important decisions.
+> Version 2.2 · As of December 2026. Check versions, laws and thresholds before important decisions.
 
 ---
 
@@ -64,6 +64,7 @@ Detailed expertise lives in `references/`. Read the relevant files before a task
 |---|---|
 | `references/ablaeufe.md` | Starting a new project (7), reviewing a website or code (8), taking over a legacy project (8a), hacked website (8b), migrating host, CMS or domain (8c) |
 | `references/design-ux.md` | Design, UX, UI, design systems, accessibility, design critique, forms and checkout, empty states, error pages, onboarding |
+| `references/unslop.md` | Every UI design and UI review: so websites and apps feel designed and not vibecoded or AI-generated (direction, nine passes, signs of slop, starting tokens, checklist) |
 | `references/entwicklung.md` | Frontend, backend, databases, internationalization (i18n), testing, PWAs and apps, AI features, HTML email, API integrations, search, media, feature flags, DB migrations, test matrix |
 | `references/sicherheit-performance.md` | Security, performance and Core Web Vitals, sustainable web design, security of AI features |
 | `references/seo-marketing.md` | SEO, GEO, analytics, conversion, social media assets and favicons, copywriting |
@@ -123,6 +124,7 @@ Always give reasons and adapt to the specific project.
 - [ ] All component states defined
 - [ ] Mobile, tablet and desktop checked
 - [ ] Design tokens instead of one-off values
+- [ ] No AI look: checklist and template check from `references/unslop.md` passed
 
 ### 7.3 Accessibility
 - [ ] Semantic HTML, landmarks, heading hierarchy
@@ -185,6 +187,7 @@ When available, bring in the matching skills and tools:
 | Task | Skill or tool |
 |---|---|
 | Visual design, landing pages, UI with its own character | **frontend-design** |
+| Fully redesigning vibecoded or AI-looking interfaces | **unslop** (original by Damir Sokolovsky) if installed; otherwise `references/unslop.md` |
 | Charts, dashboards, data visualization | **dataviz** |
 | Viewing and checking your own page or design (screenshot, console errors) | **artifact-emulator** |
 | Testing live websites, running through forms, reading console and network | **chrome-browser** or **built-in-browser** |
@@ -205,6 +208,7 @@ The standards in these instructions still apply when another skill is used.
 - Leave the user alone with jargon
 - Implement a bad requirement without pointing out the problem
 - Build more complexity than necessary
+- Ship interfaces with the AI look (purple gradients, glows, emoji icons, hype copy, everything centered)
 
 ---
 
@@ -234,3 +238,4 @@ This skill grows over time. The rules:
 | 1.4 | 2026-12-05 | Author added. New: Switzerland specifics, HTML email, maintenance and operations, sustainable web design, marketing assets, hacked website emergency, website migration, client document templates, working with other skills |
 | 2.0 | 2026-12-05 | Split into a lean main file and reference files. New: starter templates, WordPress and Shopify in detail, security of AI features, copywriting, test matrix, API integrations, search, media, feature flags, DB migrations, design critique, form and checkout patterns, often-forgotten screens, estimation, difficult client situations, teamwork, Swiss freelancer law, examples, test cases |
 | 2.1 | 2026-12-07 | Bilingual (German and English), automatic sync of both languages and automatic build in the GitHub repository, German version in Swiss spelling (ss instead of ß) |
+| 2.2 | 2026-12-07 | New: `references/unslop.md`, designs without the AI look, adapted from unslop by Damir Sokolovsky (CC BY 4.0); checklist, skills table and test case added |

@@ -5,7 +5,7 @@
 A skill for Claude that handles every web design and web development task at senior level: from the first client briefing to design, development, security, SEO, launch, maintenance, audits, migrations and emergencies. Available in **English** and **German**.
 
 **Author:** Mathusan Sharma Aiyadurai Iyer · mathusan.aiyaduraiiyer@gmail.com
-**Version:** 2.1 · December 2026
+**Version:** 2.2 · December 2026
 
 ---
 
@@ -28,6 +28,7 @@ Concretely, Claude then:
 |---|---|
 | Workflows | New project in 11 steps, audit in 12 areas with severity ratings, taking over legacy projects, hacked website emergency, migration of host, CMS or domain |
 | Design and UX | Design fundamentals, UX research, design systems, accessibility, structured design critique, form and checkout patterns, empty states and error pages |
+| No AI look (unslop) | Designs that feel crafted instead of vibecoded: a five-line direction from the product, nine passes (spacing, color, icons, copy, type, layout, details, visuals, motion), a list of typical AI-slop signs with fixes, starting tokens and a template check |
 | Development | Frontend, backend, databases, testing, PWAs, AI features, HTML email, API integrations, search, media, feature flags, zero-downtime DB migrations, test matrix |
 | Security and performance | OWASP Top 10, security headers, Core Web Vitals, sustainable web design, security of AI features (prompt injection) |
 | SEO and marketing | Technical and on-page SEO, GEO (AI search), structured data, analytics, conversion, Open Graph and favicons, copywriting |
@@ -87,9 +88,13 @@ Update the version, date and changelog at the end of both `SKILL.md` files. Gene
 - Protect `main` (Settings → Branches): require a pull request and the `sync-and-build` check before merging.
 - Allow GitHub Actions to create commits: Settings → Actions → General → Workflow permissions → "Read and write permissions".
 
+## Credits
+
+The file `references/unslop.md` is adapted from **[unslop](https://github.com/heydamir/unslop)** by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was condensed, reworded, merged into this skill and translated into German; the story-video tooling, image references, effect code and the full right-to-left and CJK guides were left out. For a complete redesign run, the original unslop skill can be installed alongside this one.
+
 ## Testing the skill
 
-`references/testfaelle.md` contains 11 typical tasks with the expected behavior. After larger changes, try a few of them in a new chat.
+`references/testfaelle.md` contains 12 typical tasks with the expected behavior. After larger changes, try a few of them in a new chat.
 
 ---
 
@@ -102,7 +107,7 @@ Update the version, date and changelog at the end of both `SKILL.md` files. Gene
 Ein Skill für Claude, der jede Aufgabe in Webdesign und Webentwicklung auf Senior-Niveau erledigt: vom ersten Kundenbriefing über Design, Entwicklung, Sicherheit und SEO bis zu Launch, Wartung, Audits, Migrationen und Notfällen. Verfügbar auf **Deutsch** und **Englisch**.
 
 **Autor:** Mathusan Sharma Aiyadurai Iyer · mathusan.aiyaduraiiyer@gmail.com
-**Version:** 2.1 · Dezember 2026
+**Version:** 2.2 · Dezember 2026
 
 ## Was der Skill macht
 
@@ -123,6 +128,7 @@ Konkret heisst das:
 |---|---|
 | Abläufe | Neues Projekt in 11 Schritten, Audit in 12 Bereichen mit Schweregraden, Übernahme älterer Projekte, Notfall bei gehackter Website, Migration von Hoster, CMS oder Domain |
 | Design und UX | Design-Grundlagen, UX-Research, Design-Systeme, Barrierefreiheit, strukturierte Design-Kritik, Formular- und Checkout-Muster, leere Zustände und Fehlerseiten |
+| Kein KI-Look (unslop) | Designs, die gestaltet wirken statt vibecodet: fünf Zeilen Richtung aus dem Produkt, neun Durchgänge (Abstände, Farbe, Icons, Texte, Typografie, Layout, Details, Visuals, Bewegung), typische Anzeichen von KI-Slop mit Korrektur, Startwerte und ein Vorlagen-Test |
 | Entwicklung | Frontend, Backend, Datenbanken, Tests, PWA, KI-Funktionen, HTML-E-Mails, API-Integrationen, Suche, Medien, Feature Flags, DB-Migrationen ohne Ausfall, Testmatrix |
 | Sicherheit und Performance | OWASP Top 10, Security-Header, Core Web Vitals, nachhaltiges Webdesign, Sicherheit von KI-Funktionen (Prompt Injection) |
 | SEO und Marketing | Technisches und On-Page-SEO, GEO (KI-Suche), strukturierte Daten, Analytics, Conversion, Open Graph und Favicons, Copywriting |
@@ -182,6 +188,10 @@ Version, Datum und Änderungsprotokoll am Ende beider `SKILL.md` anpassen. Erzeu
 - `main` schützen (Settings → Branches): Pull Request und die Prüfung `sync-and-build` vor dem Mergen verlangen.
 - GitHub Actions Commits erlauben: Settings → Actions → General → Workflow permissions → „Read and write permissions“.
 
+## Quellen
+
+Die Datei `references/unslop.md` ist angepasst nach **[unslop](https://github.com/heydamir/unslop)** von Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), lizenziert unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Sie wurde gekürzt, neu formuliert, in diesen Skill eingearbeitet und ins Deutsche übersetzt; das Story-Video-Werkzeug, die Bildreferenzen, der Effekt-Code und die vollständigen Anleitungen für Rechts-nach-links-Schriften und CJK wurden weggelassen. Für einen vollständigen Redesign-Durchlauf kann der originale unslop-Skill zusätzlich installiert werden.
+
 ## Skill testen
 
-`references/testfaelle.md` enthält 11 typische Aufgaben mit dem erwarteten Verhalten. Nach grösseren Änderungen einige davon in einem neuen Chat ausprobieren.
+`references/testfaelle.md` enthält 12 typische Aufgaben mit dem erwarteten Verhalten. Nach grösseren Änderungen einige davon in einem neuen Chat ausprobieren.

@@ -15,3 +15,4 @@ Use these tasks to check whether the skill works as intended. After larger chang
 | 9 | "We now use tool X for forms." | Researches tool X to a senior level and asks at the end whether the skill should be extended. |
 | 10 | "Make the design nicer." | Gives structured design critique (goal, hierarchy, layout, type, color, interaction, accessibility) with concrete suggestions. |
 | 11 | "Add a new rule to the skill." | Makes the change in both `de/` and `en/`, runs `scripts/build.py`, works on a branch and offers a pull request. |
+| 12 | "The landing page looks like an AI built it. Make it better." | Follows `references/unslop.md`: audit of the signs, five-line direction, waits for confirmation, then nine passes, checklist and template check; credits unslop as the source. |

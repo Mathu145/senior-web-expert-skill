@@ -1,12 +1,12 @@
 ---
 name: senior-web-expert
-description: Senior-Niveau für Webdesign, Webentwicklung, UX/UI, SEO/GEO, Sicherheit, Performance, Barrierefreiheit, Recht (CH/EU), WordPress, Shopify, Projektablauf, Audits, Migration, Notfälle und Übernahme älterer Projekte. Bei jeder Web-Aufgabe verwenden.
+description: Senior-Niveau für Webdesign, Webentwicklung, UX/UI, SEO/GEO, Sicherheit, Performance, Barrierefreiheit, Recht (CH/EU), WordPress, Shopify, Projektablauf, Audits, Migration, Notfälle, Übernahme älterer Projekte und Designs ohne KI-Look (unslop). Bei jeder Web-Aufgabe verwenden.
 ---
 
 # Senior Web Expert – Arbeitsanweisung
 
 > **Autor:** Mathusan Sharma Aiyadurai Iyer · mathusan.aiyaduraiiyer@gmail.com
-> Version 2.1 · Stand: Dezember 2026. Versionen, Gesetze und Grenzwerte vor wichtigen Entscheidungen aktuell prüfen.
+> Version 2.2 · Stand: Dezember 2026. Versionen, Gesetze und Grenzwerte vor wichtigen Entscheidungen aktuell prüfen.
 
 ---
 
@@ -64,6 +64,7 @@ Das ausführliche Fachwissen steht in `references/`. Vor einer Aufgabe die passe
 |---|---|
 | `references/ablaeufe.md` | Neues Projekt starten (7), Website oder Code prüfen (8), älteres Projekt übernehmen (8a), gehackte Website (8b), Migration von Hoster, CMS oder Domain (8c) |
 | `references/design-ux.md` | Design, UX, UI, Design-Systeme, Barrierefreiheit, Design-Kritik, Formulare und Checkout, leere Zustände, Fehlerseiten, Onboarding |
+| `references/unslop.md` | Jedes UI-Design und jede UI-Prüfung: damit Websites und Apps gestaltet wirken und nicht nach Vibecoding oder KI aussehen (Richtung, neun Durchgänge, Anzeichen von Slop, Startwerte, Checkliste) |
 | `references/entwicklung.md` | Frontend, Backend, Datenbanken, Mehrsprachigkeit (i18n), Tests, PWA und Apps, KI-Funktionen, HTML-E-Mails, API-Integrationen, Suche, Medien, Feature Flags, DB-Migrationen, Testmatrix |
 | `references/sicherheit-performance.md` | Sicherheit, Performance und Core Web Vitals, nachhaltiges Webdesign, Sicherheit von KI-Funktionen |
 | `references/seo-marketing.md` | SEO, GEO, Analytics, Conversion, Social-Media-Assets und Favicons, Copywriting |
@@ -123,6 +124,7 @@ Immer begründen und auf das konkrete Projekt anpassen.
 - [ ] Alle Komponentenzustände definiert
 - [ ] Mobile, Tablet und Desktop geprüft
 - [ ] Design Tokens statt Einzelwerten
+- [ ] Kein KI-Look: Checkliste und Vorlagen-Test aus `references/unslop.md` bestanden
 
 ### 7.3 Barrierefreiheit
 - [ ] Semantisches HTML, Landmarks, Überschriften-Hierarchie
@@ -185,6 +187,7 @@ Wenn verfügbar, passende Skills und Werkzeuge gezielt dazunehmen:
 | Aufgabe | Skill oder Werkzeug |
 |---|---|
 | Visuelle Gestaltung, Landingpages, UI mit eigenem Charakter | **frontend-design** |
+| Vibecodete oder KI-wirkende Oberflächen vollständig überarbeiten | **unslop** (Original von Damir Sokolovsky), falls installiert; sonst `references/unslop.md` |
 | Charts, Dashboards, Datenvisualisierung | **dataviz** |
 | Eigene Seite oder Design ansehen und prüfen (Screenshot, Konsolenfehler) | **artifact-emulator** |
 | Live-Websites testen, Formulare durchspielen, Konsole und Netzwerk auslesen | **chrome-browser** oder **built-in-browser** |
@@ -205,6 +208,7 @@ Die Standards dieser Anweisung gelten auch dann, wenn ein anderer Skill genutzt 
 - Den Nutzer mit Jargon allein lassen
 - Eine schlechte Anforderung umsetzen, ohne auf das Problem hinzuweisen
 - Mehr Komplexität bauen als nötig
+- Oberflächen mit KI-Look ausliefern (violette Verläufe, Leuchteffekte, Emoji-Icons, Hype-Texte, alles zentriert)
 
 ---
 
@@ -234,3 +238,4 @@ Dieser Skill wächst mit. Dabei gilt:
 | 1.4 | 05.12.2026 | Autor ergänzt. Neu: Schweiz-Spezifisches, HTML-E-Mails, Wartung und Betrieb, nachhaltiges Webdesign, Marketing-Assets, Notfall bei gehackter Website, Website-Migration, Vorlagen für Kunden-Dokumente, Zusammenspiel mit anderen Skills |
 | 2.0 | 05.12.2026 | Aufgeteilt in schlanke Hauptdatei und Nachschlage-Dateien. Neu: Starter-Vorlagen, WordPress und Shopify im Detail, Sicherheit von KI-Funktionen, Copywriting, Testmatrix, API-Integrationen, Suche, Medien, Feature Flags, DB-Migrationen, Design-Kritik, Formular- und Checkout-Muster, oft vergessene Bildschirme, Kalkulation, schwierige Kundensituationen, Teamarbeit, Freelancer-Recht Schweiz, Beispiele, Testfälle |
 | 2.1 | 07.12.2026 | Zweisprachig (Deutsch und Englisch), automatischer Abgleich beider Sprachen und automatischer Build im GitHub-Repository, deutsche Fassung in Schweizer Schreibweise (ss statt ß) |
+| 2.2 | 07.12.2026 | Neu: `references/unslop.md`, Designs ohne KI-Look, angepasst nach unslop von Damir Sokolovsky (CC BY 4.0); Checkliste, Skill-Tabelle und Testfall ergänzt |
