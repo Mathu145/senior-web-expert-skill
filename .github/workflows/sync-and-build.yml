@@ -1,0 +1,105 @@
+name: Sync languages and build
+
+# On every pull request that touches the skill:
+#   1. If only one language (de/ or en/) was changed and the secret
+#      ANTHROPIC_API_KEY is set, Claude translates the change into the other language.
+#   2. The combined .md files and the .skill packages are rebuilt.
+#   3. Any changes are committed back to the pull request branch.
+#   4. The check fails if the languages are still out of sync or outputs are stale.
+# On pushes to main, the same checks run without changing anything.
+
+on:
+  pull_request:
+    paths:
+      - "de/**"
+      - "en/**"
+      - "scripts/**"
+      - ".github/workflows/sync-and-build.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: sync-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find language changed on only one side
+        id: side
+        if: github.event_name == 'pull_request'
+        run: |
+          ONLY=$(python3 scripts/build.py --one-sided "origin/${{ github.base_ref }}")
+          echo "only=$ONLY" >> "$GITHUB_OUTPUT"
+          if [ -n "$ONLY" ]; then echo "Only '$ONLY' changed."; else echo "Both or no languages changed."; fi
+
+      - name: Check for translation key
+        id: key
+        if: steps.side.outputs.only != ''
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "::warning::ANTHROPIC_API_KEY is not set, automatic translation skipped."; fi
+
+      - name: Translate into the other language (Claude)
+        if: steps.side.outputs.only != '' && steps.key.outputs.present == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            This repository contains the same Claude skill in two languages:
+            de/senior-web-expert/ (German) and en/senior-web-expert/ (English).
+            Both folders must always have the same files with the same content.
+
+            In this pull request only "${{ steps.side.outputs.only }}/" was changed.
+            1. Run: git diff origin/${{ github.base_ref }}...HEAD -- ${{ steps.side.outputs.only }}/
+            2. Apply exactly the same changes to the other language folder,
+               translated faithfully (German uses Swiss spelling with "ss", no "ß";
+               English uses clear international English).
+            3. Keep structure, headings, numbering, tables, code blocks and file names identical.
+               Do not translate code, file names, commands or product names.
+            4. Do not change anything else and do not run git commit or git push.
+          claude_args: |
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git diff:*)"
+            --max-turns 30
+
+      - name: Build combined files and skill packages
+        run: python3 scripts/build.py
+
+      - name: Commit changes to the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore: sync languages and rebuild skill files"
+            git push
+          else
+            echo "Nothing to commit."
+          fi
+
+      - name: Verify languages are in sync
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build.py --check-sync "origin/${{ github.base_ref }}"
+
+      - name: Verify generated files are up to date
+        run: python3 scripts/build.py --check
